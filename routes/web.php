@@ -8,7 +8,7 @@ Route::redirect('/', '/quizzes');
 
 Route::middleware('log.request')->group(function () {
     Route::resource('quizzes', QuizController::class)
-        ->only(['index', 'create', 'store', 'show']);
+        ->only(['index', 'create', 'store', 'show', 'edit', 'destroy']);
     Route::post('quizzes/{quiz}/submit', [QuizController::class, 'submit'])
         ->name('quizzes.submit');
     Route::post('quizzes/{quiz}/questions', [QuestionController::class, 'store'])

@@ -29,15 +29,36 @@ class QuizController extends Controller
 
         $quiz = Quiz::create($data);
 
-        return redirect()->route('quizzes.show', $quiz)->with('status', 'Quiz został utworzony.');
+        return redirect()->route('quizzes.edit', $quiz)->with('status', 'Quiz został utworzony. Dodaj pytania.');
     }
 
-    public function show(Quiz $quiz)
+public function show(Quiz $quiz)
+{
+    $quiz->load('questions.answers');
+
+    $questions = $quiz->questions->map(fn ($q) => [
+        'id' => $q->id,
+        'content' => $q->content,
+        'answers' => $q->answers->map(fn ($a) => ['id' => $a->id, 'content' => $a->content]),
+    ]);
+
+    return view('quizzes.show', ['quiz' => $quiz, 'questions' => $questions]);
+}
+
+    public function destroy(Quiz $quiz)
     {
-        $quiz->load('questions.answers');
+        $quiz->delete();
 
-        return view('quizzes.show', ['quiz' => $quiz]);
+        return redirect()->route('quizzes.index')->with('status', 'Quiz został usunięty.');
     }
+
+    public function edit(Quiz $quiz)
+    {
+        $quiz->load('questions');
+
+        return view('quizzes.edit', ['quiz' => $quiz]);
+    }
+
         // Sprawdzanie czy jest odpowiedź i czy dobra
     public function submit(Request $request, Quiz $quiz)
     {

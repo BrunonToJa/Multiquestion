@@ -25,6 +25,6 @@ class QuestionController extends Controller
             ]);
         }
 
-        return redirect()->route('quizzes.show', $quiz)->with('status', 'Pytanie zostało dodane.');
+        return redirect()->route('quizzes.edit', $quiz)->with('status', 'Pytanie zostało dodane.');
     }
 }
